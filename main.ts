@@ -125,4 +125,4 @@ else{o2.push(t[0]);s2.pop()}
 for(const f of o2){try{f.v=ev(f.a)??0}catch(e){f.v=e}}
 return ord.map(f=>f.ref+'\t'+fmt(f.v)+'\n').join('');
 }
-for(const id of fs.readdirSync(I).sort()){fs.mkdirSync(O+'/'+id,{recursive:true});fs.writeFileSync(O+'/'+id+'/values.txt',wb(fs.readFileSync(I+'/'+id+'/workbook.txt','utf8')))}
+for(const id of fs.readdirSync(I).sort()){const p=O+'/'+id;fs.mkdirSync(p,{recursive:true});fs.chmodSync(p,493);fs.writeFileSync(p+'/values.txt',wb(fs.readFileSync(I+'/'+id+'/workbook.txt','utf8')))}
